@@ -36,9 +36,9 @@ export default function Footer() {
                         <ul className="space-y-2">
                             <li><Link href="/mentoria/entrenadores" className="hover:text-fv-accent transition-colors">{t.footer.coaches}</Link></li>
                             <li><Link href="/jugadores" className="hover:text-fv-accent transition-colors">{t.footer.players}</Link></li>
-                            <li><Link href="/mentoria" className="hover:text-fv-accent transition-colors">{t.footer.mentoring}</Link></li>
-                            <li><Link href="/cursos" className="hover:text-fv-accent transition-colors">{t.footer.courses}</Link></li>
-                            <li><Link href="/packs" className="hover:text-fv-accent transition-colors">{t.footer.packs}</Link></li>
+                            <li><Link href="/mentoria/instituciones" className="hover:text-fv-accent transition-colors">{t.footer.institutions}</Link></li>
+                            <li><Link href="/sobre-mi" className="hover:text-fv-accent transition-colors">{t.footer.about}</Link></li>
+                            <li><Link href="/contacto" className="hover:text-fv-accent transition-colors">{t.footer.contact}</Link></li>
                         </ul>
                     </div>
 
