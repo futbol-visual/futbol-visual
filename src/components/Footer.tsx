@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Twitter, Instagram, Youtube, Mail } from 'lucide-react';
+import { useT } from '@/hooks/useTranslation';
 
 export default function Footer() {
     const pathname = usePathname();
+    const t = useT();
 
     if (pathname && pathname.startsWith('/dashboard')) {
         return null;
@@ -19,7 +21,7 @@ export default function Footer() {
                             FÚTBOL <span className="text-fv-accent">VISUAL</span>
                         </h3>
                         <p className="mb-4 max-w-sm">
-                            La plataforma definitiva para entrenadores que buscan la excelencia a través del análisis visual.
+                            {t.footer.tagline}
                         </p>
                         <div className="flex space-x-4">
                             <a href="#" className="hover:text-fv-accent transition-colors"><Twitter size={20} /></a>
@@ -30,28 +32,28 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Enlaces</h4>
+                        <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">{t.footer.links}</h4>
                         <ul className="space-y-2">
-                            <li><Link href="/cursos" className="hover:text-fv-accent transition-colors">Cursos</Link></li>
-                            <li><Link href="/packs" className="hover:text-fv-accent transition-colors">Packs de Video</Link></li>
-                            <li><Link href="/jugadores" className="hover:text-fv-accent transition-colors">Área Jugadores</Link></li>
-                            <li><Link href="/recursos" className="hover:text-fv-accent transition-colors">Recursos Tácticos</Link></li>
-                            <li><Link href="/membresia" className="hover:text-fv-accent transition-colors">Mentorías</Link></li>
+                            <li><Link href="/mentoria/entrenadores" className="hover:text-fv-accent transition-colors">{t.footer.coaches}</Link></li>
+                            <li><Link href="/jugadores" className="hover:text-fv-accent transition-colors">{t.footer.players}</Link></li>
+                            <li><Link href="/mentoria" className="hover:text-fv-accent transition-colors">{t.footer.mentoring}</Link></li>
+                            <li><Link href="/cursos" className="hover:text-fv-accent transition-colors">{t.footer.courses}</Link></li>
+                            <li><Link href="/packs" className="hover:text-fv-accent transition-colors">{t.footer.packs}</Link></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Legal</h4>
+                        <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">{t.footer.legal}</h4>
                         <ul className="space-y-2">
-                            <li><Link href="/privacidad" className="hover:text-fv-accent transition-colors">Política de Privacidad</Link></li>
-                            <li><Link href="/terminos" className="hover:text-fv-accent transition-colors">Términos y Condiciones</Link></li>
-                            <li><Link href="/cookies" className="hover:text-fv-accent transition-colors">Política de Cookies</Link></li>
+                            <li><Link href="/privacidad" className="hover:text-fv-accent transition-colors">{t.footer.privacy}</Link></li>
+                            <li><Link href="/terminos" className="hover:text-fv-accent transition-colors">{t.footer.terms}</Link></li>
+                            <li><Link href="/cookies" className="hover:text-fv-accent transition-colors">{t.footer.cookies}</Link></li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="border-t border-neutral-800 mt-12 pt-8 text-sm text-center">
-                    <p>&copy; {new Date().getFullYear()} Fútbol Visual. Todos los derechos reservados.</p>
+                    <p>&copy; {new Date().getFullYear()} Fútbol Visual. {t.footer.rights}</p>
                 </div>
             </div>
         </footer>
